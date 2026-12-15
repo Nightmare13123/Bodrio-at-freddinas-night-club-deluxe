@@ -570,7 +570,7 @@ export function useFnaf2Simulation({
       s.leftVentLightOn = false;
       s.rightVentLightOn = false;
       s.camStaticBurst = 1;
-      if (s.dancingCatTimer <= 0 && Math.random() < 0.16) {
+      if (s.dancingCatTimer <= 0 && Math.random() < 0.08) {
         s.dancingCatTimer = 5;
       }
       audioEngine.playStaticBurst(0.16);
@@ -588,7 +588,7 @@ export function useFnaf2Simulation({
     s.activeCam = cam;
     s.isWinding = false;
     s.camStaticBurst = 1;
-    if (s.dancingCatTimer <= 0 && Math.random() < 0.16) {
+    if (s.dancingCatTimer <= 0 && Math.random() < 0.08) {
       s.dancingCatTimer = 5;
     }
     audioEngine.playClick(true);
