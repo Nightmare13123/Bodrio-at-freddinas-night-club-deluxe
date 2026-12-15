@@ -1,0 +1,6 @@
+{
+  "name": "Five Nights at Shitpost's 2",
+  "description": "Simulación exacta de Five Nights at Freddy's 2 en estética shitpost pixelada con filtros VHS, audio sintetizado lo-fi y cargador de memes y MP3 locales.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,271 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Silkscreen", monospace;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    background-color: #090a0f;
+    color: #f4f4f5;
+    font-family: var(--font-sans);
+    user-select: none;
+    -webkit-user-select: none;
+  }
+}
+
+.pixelated {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+/* Raw crusty low-bitrate Clickteam / 2012 shitpost sprite look (no clean sticker border!) */
+.cutre-sprite {
+  image-rendering: pixelated;
+  filter: contrast(1.24) saturate(1.18) drop-shadow(0 0 2px rgba(0, 0, 0, 0.9));
+}
+
+.vhs-scanlines {
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0) 0px,
+    rgba(0, 0, 0, 0) 2px,
+    rgba(0, 0, 0, 0.34) 3px,
+    rgba(0, 0, 0, 0.34) 4px
+  );
+}
+
+.vhs-vignette {
+  background: radial-gradient(
+    ellipse at center,
+    rgba(0, 0, 0, 0) 48%,
+    rgba(0, 0, 0, 0.55) 82%,
+    rgba(0, 0, 0, 0.92) 100%
+  );
+}
+
+@keyframes vhsTracking {
+  0% {
+    transform: translateY(-10vh);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.22;
+  }
+  85% {
+    opacity: 0.16;
+  }
+  100% {
+    transform: translateY(110vh);
+    opacity: 0;
+  }
+}
+
+@keyframes vhsJitter {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  20% {
+    transform: translate3d(-2px, 1px, 0);
+  }
+  40% {
+    transform: translate3d(2px, -1px, 0);
+  }
+  60% {
+    transform: translate3d(-1px, -1px, 0);
+  }
+  80% {
+    transform: translate3d(1px, 2px, 0);
+  }
+}
+
+/* Stiff, uncanny, barely-animated 2-frame FNAF fangame / Scratch sprite twitches (never bouncy!) */
+@keyframes cutreTungTwitch {
+  0%,
+  72% {
+    transform: rotate(0deg) scale(1, 1);
+  }
+  73%,
+  86% {
+    transform: rotate(-7deg) scale(1.06, 0.95) translateX(-4px);
+  }
+  87%,
+  100% {
+    transform: rotate(6deg) scale(0.96, 1.04) translateX(4px);
+  }
+}
+
+@keyframes cutreHomeroTwitch {
+  0%,
+  49% {
+    transform: scaleX(1) translateY(0px) rotate(-2deg);
+  }
+  50%,
+  99% {
+    transform: scaleX(-1) translateY(-4px) rotate(2deg);
+  }
+  100% {
+    transform: scaleX(1) translateY(0px) rotate(-2deg);
+  }
+}
+
+@keyframes cutreDudTwitch {
+  0%,
+  80% {
+    transform: translate(0, 0) scale(1);
+  }
+  81%,
+  90% {
+    transform: translate(-3px, 1px) scale(1.04, 0.98);
+  }
+  91%,
+  100% {
+    transform: translate(2px, -1px) scale(0.99, 1.03);
+  }
+}
+
+@keyframes cutreDonasTwitch {
+  0%,
+  60% {
+    transform: translateY(0px) rotate(-4deg);
+  }
+  61%,
+  80% {
+    transform: translateY(-7px) rotate(5deg) scale(1.05);
+  }
+  81%,
+  100% {
+    transform: translateY(2px) rotate(-2deg);
+  }
+}
+
+@keyframes cutreBartTwitch {
+  0%,
+  55% {
+    transform: translateY(0px) rotate(0deg) scale(1);
+  }
+  56%,
+  78% {
+    transform: translateY(-5px) rotate(-6deg) scale(1.04, 0.96);
+  }
+  79%,
+  100% {
+    transform: translateY(1px) rotate(5deg) scale(0.98, 1.03);
+  }
+}
+
+@keyframes jumpscareShake {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1.1) rotate(0deg);
+  }
+  20% {
+    transform: translate3d(-22px, 10px, 0) scale(1.32) rotate(-7deg);
+  }
+  40% {
+    transform: translate3d(22px, -14px, 0) scale(1.42) rotate(7deg) scaleX(-1);
+  }
+  60% {
+    transform: translate3d(-18px, -12px, 0) scale(1.36) rotate(-5deg);
+  }
+  80% {
+    transform: translate3d(20px, 16px, 0) scale(1.48) rotate(6deg);
+  }
+  100% {
+    transform: translate3d(-12px, -8px, 0) scale(1.45) rotate(-4deg);
+  }
+}
+
+@keyframes staticNoise {
+  0% {
+    background-position: 0 0;
+  }
+  25% {
+    background-position: -32px 18px;
+  }
+  50% {
+    background-position: 24px -26px;
+  }
+  75% {
+    background-position: -18px -12px;
+  }
+  100% {
+    background-position: 14px 22px;
+  }
+}
+
+.animate-vhs-tracking {
+  animation: vhsTracking 7.5s linear infinite;
+}
+
+.animate-vhs-jitter {
+  animation: vhsJitter 0.14s steps(2) infinite;
+}
+
+.animate-jumpscare {
+  animation: jumpscareShake 0.09s steps(2) infinite;
+}
+
+.animate-png-tung {
+  transform-origin: 50% 90%;
+  animation: cutreTungTwitch 1.15s steps(1) infinite;
+}
+
+.animate-png-homero {
+  transform-origin: 50% 90%;
+  animation: cutreHomeroTwitch 0.82s steps(1) infinite;
+}
+
+.animate-png-dud {
+  transform-origin: 50% 85%;
+  animation: cutreDudTwitch 1.4s steps(1) infinite;
+}
+
+.animate-png-donas {
+  transform-origin: 50% 50%;
+  animation: cutreDonasTwitch 0.95s steps(1) infinite;
+}
+
+.animate-png-bart {
+  transform-origin: 50% 88%;
+  animation: cutreBartTwitch 0.78s steps(1) infinite;
+}
+
+.vhs-static-pattern {
+  background-image:
+    repeating-radial-gradient(circle at 17% 32%, rgba(255, 255, 255, 0.22) 0, rgba(0, 0, 0, 0.4) 1px, transparent 2px),
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.12) 0 2px, rgba(0, 0, 0, 0.25) 2px 4px);
+  background-size: 64px 64px, 8px 8px;
+  animation: staticNoise 0.12s steps(3) infinite;
+}
+
+.chromatic-text {
+  text-shadow:
+    -2px 0 rgba(239, 68, 68, 0.72),
+    2px 0 rgba(34, 197, 94, 0.65);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-vhs-tracking,
+  .animate-vhs-jitter,
+  .animate-png-tung,
+  .animate-png-homero,
+  .animate-png-dud,
+  .animate-png-donas,
+  .animate-png-bart,
+  .vhs-static-pattern {
+    animation: none !important;
+  }
+  .animate-jumpscare {
+    animation-duration: 0.4s !important;
+  }
+}
